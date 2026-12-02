@@ -218,10 +218,20 @@ class Program
             }
             else
             {
-                // Handle special case: 軍人節 should not be a holiday for general public
-                if (item.Name == "軍人節")
+                // Handle special cases: 軍人節 and 警察節 should not be holidays for general public
+                // 軍人節 only applies to military personnel; 警察節 only applies to police
+                // agencies and police schools. Neither is a day off for workers or the
+                // general public, so both are marked as non-holidays (see issue #84).
+                if (item.Name == "軍人節" || item.Name == "警察節")
                 {
                     item.IsHoliday = IsHoliday.否;
+                }
+
+                // The source data leaves 警察節 without a description in some years
+                // (e.g. 2027); fill in an explanation so the day is never unexplained.
+                if (item.Name == "警察節" && string.IsNullOrWhiteSpace(item.Description))
+                {
+                    item.Description = "警察依內政部規定辦理，僅全國警察機關與警察學校人員放假，一般民眾並無放假。";
                 }
             }
 
