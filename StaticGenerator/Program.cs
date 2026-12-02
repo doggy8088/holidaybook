@@ -222,7 +222,11 @@ class Program
                 // 軍人節 only applies to military personnel; 警察節 only applies to police
                 // agencies and police schools. Neither is a day off for workers or the
                 // general public, so both are marked as non-holidays (see issue #84).
-                if (item.Name == "軍人節" || item.Name == "警察節")
+                // Exception: when such a day falls on a Saturday or Sunday, it stays a
+                // holiday because everyone is off for the weekend anyway (e.g. 警察節
+                // on 2025-06-15 was a Sunday).
+                if ((item.Name == "軍人節" || item.Name == "警察節") &&
+                    date.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday))
                 {
                     item.IsHoliday = IsHoliday.否;
                 }
